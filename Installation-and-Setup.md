@@ -67,10 +67,10 @@ To get an Anthropic key, sign in at [console.anthropic.com](https://console.anth
 | Effort | `high` | How hard the assistant thinks; lower is faster and cheaper (Anthropic only) |
 | Max tool calls | 25 | Lookups the assistant may do for one question |
 | Response language | Automatic | *Automatic* answers in the language of the question; a fixed language always answers in that language |
-| Review before sending | Message content, logs and events | Which outgoing data you see, can edit and must approve first (see [[Privacy and masking|Privacy-and-Masking]]) |
+| Review before sending | Message content, logs and events | Which outgoing data you see, can edit and must approve first (see [Privacy and masking](Privacy-and-Masking)) |
 | Mask patterns | none | Extra regular expressions to mask, on top of the built-in rules |
 | Keep conversations | 0 days | Days a conversation is saved on the server, so it can be continued after a restart; 0 = not saved |
-| Admin API key | none | Optional, only for the spend figures (see [[Usage and costs|Usage-and-Costs]]) |
+| Admin API key | none | Optional, only for the spend figures (see [Usage and costs](Usage-and-Costs)) |
 
 ### The model list
 
