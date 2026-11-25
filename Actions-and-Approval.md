@@ -24,7 +24,7 @@ Closing the dialog counts as *Reject*, and the assistant is told the action was 
 | Send message | Sends a raw message to a deployed channel, for example to test a fix |
 | Update channel script | Replaces a deploy, undeploy, pre/postprocessor script, JavaScript filter rule or transformer step |
 | Update global script | Replaces a global deploy, undeploy, preprocessor or postprocessor script |
-| Update channel description *(next release)* | Replaces the *Description* field of a channel |
+| Update channel description | Replaces the *Description* field of a channel |
 | Change filter | Adds, changes, removes or reorders the filter rules of a connector, of any type |
 | Change transformer | The same for transformer steps (Mapper, Message Builder, JavaScript, XSLT, …) or a response transformer |
 | Create channel | Creates a new channel from a description, or a copy of an existing channel with changes |
@@ -37,9 +37,9 @@ The assistant prefers Mapper, Message Builder and Rule Builder elements where th
 
 ## What the dialog shows
 
-**Changes** *(next release)*. For a script, filter or transformer change the dialog opens on a diff of the current and the new code: removed lines in red (`-`), added lines in green (`+`), and three unchanged lines around each change. Each `@@ line N @@` header gives the line number in the new script. A filter or transformer change shows a diff per rule or step that is new, changed or removed. **Full details** shows everything: the current and the new script, or both lists of rules or steps, with the JavaScript OIE generates for every new or changed element.
+**Changes**. For a script, filter or transformer change the dialog opens on a diff of the current and the new code: removed lines in red (`-`), added lines in green (`+`), and three unchanged lines around each change. Each `@@ line N @@` header gives the line number in the new script. A filter or transformer change shows a diff per rule or step that is new, changed or removed. **Full details** shows everything: the current and the new script, or both lists of rules or steps, with the JavaScript OIE generates for every new or changed element.
 
-**Compile check** *(next release)*. Before the dialog opens, every new or changed script is compiled with OIE's own JavaScript engine (Rhino) and language version, as OIE does when it deploys. Nothing is run. AI models sometimes write modern JavaScript that Rhino does not accept, such as classes, `async`/`await` or `?.`. The assistant then gets the error and corrects its proposal first. If the corrected version still does not compile, the dialog shows a **WARNING** with the compile error.
+**Compile check**. Before the dialog opens, every new or changed script is compiled with OIE's own JavaScript engine (Rhino) and language version, as OIE does when it deploys. Nothing is run. AI models sometimes write modern JavaScript that Rhino does not accept, such as classes, `async`/`await` or `?.`. The assistant then gets the error and corrects its proposal first. If the corrected version still does not compile, the dialog shows a **WARNING** with the compile error.
 
 ## Audit
 

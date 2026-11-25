@@ -41,7 +41,7 @@ It works with **Claude** (Anthropic), **OpenAI**, **Mistral** or a **local model
 
 ## Versions
 
-The latest release is on the [releases page](https://github.com/matthydehoog/Claude-plugin-Eclipse-OIE/releases). Features marked *(next release)* in this wiki are on the `main` branch and not released yet.
+The latest release is on the [releases page](https://github.com/matthydehoog/Claude-plugin-Eclipse-OIE/releases).
 
 ## More
 

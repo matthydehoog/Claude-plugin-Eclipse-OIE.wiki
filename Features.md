@@ -20,12 +20,12 @@ The assistant uses these read tools on its own, without asking. They change noth
 | Code templates | Libraries, templates, their code and linked channels |
 | Global scripts | The global deploy, undeploy, preprocessor and postprocessor scripts |
 | Configuration Map | The keys only; values are never returned |
-| Check channel *(next release)* | Known weak spots in one or all channels; credentials by location only, never by value |
-| Find usages *(next release)* | Where a Configuration Map key, map variable, code template function or channel is used, across the server |
+| Check channel | Known weak spots in one or all channels; credentials by location only, never by value |
+| Find usages | Where a Configuration Map key, map variable, code template function or channel is used, across the server |
 
 At most 25 tool calls are made per question by default (*Max tool calls*). Raise it for broad questions across many channels.
 
-## Explaining an error *(next release)*
+## Explaining an error
 
 *Explain error* (message browser, task or right-click) asks why the selected message failed. The assistant reads the message with its errors, the connector's scripts and, where needed, the filter and transformer, and answers under four headings:
 
@@ -36,7 +36,7 @@ At most 25 tool calls are made per question by default (*Max tool calls*). Raise
 
 Masked fields show as `***`: the assistant can see whether such a field is filled or empty, but not its value.
 
-## Explaining code *(next release)*
+## Explaining code
 
 Right-click in a JavaScript editor and choose **Explain with AI Assistant**. It works in filter rules, transformer steps, channel and connector scripts, code templates and the global scripts.
 
@@ -53,11 +53,11 @@ In the web administrator the chat opens in a dialog over the editor, so you keep
 
 Save it with **Save answer**: the file gets the channel's name and holds nothing else from the conversation. Passwords and other secrets are never included.
 
-## Writing a channel description *(next release)*
+## Writing a channel description
 
 *Write description* proposes a few sentences for the channel's own *Description* field, which other users see in the Channels view. An existing description is improved, not thrown away. The text is proposed as the action **Update channel description**: after your approval the channel is saved as a new revision, without deploying it. Reload the channel in the editor afterwards.
 
-## Checking channels for weak spots *(next release)*
+## Checking channels for weak spots
 
 *Check channel* (channel editor, Channels view) and *Check channels* (Dashboard, for the selected channels or all channels) look for common mistakes. One check covers the whole server, also with a hundred channels.
 
@@ -82,7 +82,7 @@ Growing queues and a growing message database cause most slow-burning incidents.
 
 It reads counts, dates and settings only, never message content. The assistant can propose starting or resuming a channel; pruning settings you change yourself (channel editor, *Summary* tab, *Message Pruning*).
 
-## Find usages *(next release)*
+## Find usages
 
 Before changing or removing something, ask for example:
 

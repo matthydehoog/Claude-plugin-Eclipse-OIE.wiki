@@ -5,7 +5,7 @@
 | *AI Assistant* missing under *Other* | Extension not loaded or service not restarted | Check *Settings > Extensions*, restart the OIE service, log in again |
 | MCAL: *Error verifying entry "META-INF/MANIFEST.MF"* | MCAL refuses self-signed jars | Use the OIE or BridgeLink launcher, or see [Administrator launchers](Installation-and-Setup#administrator-launchers) |
 | API key field is empty after *Save* | By design: the key is never sent back | Check the line *Set: sk-ant-…xxxx* below the field |
-| Not sure the provider, key or model are right | Settings not tested yet | Save, then click *Test connection* *(next release)* |
+| Not sure the provider, key or model are right | Settings not tested yet | Save, then click *Test connection* |
 | *Cannot reach the Anthropic API* | No internet, firewall or proxy on the OIE server | Allow `api.anthropic.com`, or set `oie.claude.baseUrl` (see below) |
 | Authentication error | Wrong, revoked or expired API key | Create a new key and save it |
 | Error about credits or billing | No credit left on the account | Add credits under Billing in the Console |

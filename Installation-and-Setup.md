@@ -88,7 +88,7 @@ Once an API key is saved, the server asks the provider which models the key can 
 
 With another provider, masking, review before sending, approvals and permissions work as with Claude, but the masked data goes to that provider, so check that this is allowed. *Effort* and spend only apply to Anthropic, answers appear at once instead of streaming, and a conversation saved with one provider continues with the other without its earlier context.
 
-### Test connection *(next release)*
+### Test connection
 
 *Test connection*, below the model, checks the **saved** settings in a few seconds, so a wrong key, URL or model shows up before the first question. It sends only a fixed test prompt, no OIE data. The result has three lines, each with ✔ (passed), ✘ (failed), ! (could not be confirmed) or – (not checked):
 
