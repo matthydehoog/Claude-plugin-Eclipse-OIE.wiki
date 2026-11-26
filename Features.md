@@ -42,12 +42,16 @@ Masked fields show as `***`: the assistant can see whether such a field is fille
 
 Right-click in a JavaScript editor and choose **Explain with AI Assistant**. It works in filter rules, transformer steps, channel and connector scripts, code templates and the global scripts.
 
+![Explain with AI Assistant in the right-click menu of a transformer step](images/explain-code-menu.png)
+
 - With a selection, the assistant explains the selected lines; without one, the whole step or script.
 - The code is taken from the editor, so it includes unsaved edits.
 - The question is filled in, not sent: add to it first, for example *why does this fail for an empty PID-3?*
 - Very long code is cut off after 20,000 characters; select the part you want explained.
 
 In the web administrator the chat opens in a dialog over the editor, so you keep your unsaved edits.
+
+![The question filled in with the selected code, not sent yet](images/explain-code.png)
 
 ## Documenting a channel
 
