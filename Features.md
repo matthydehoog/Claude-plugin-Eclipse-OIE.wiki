@@ -36,6 +36,8 @@ At most 25 tool calls are made per question by default (*Max tool calls*). Raise
 
 Masked fields show as `***`: the assistant can see whether such a field is filled or empty, but not its value.
 
+![Explain error: root cause, where, which data, fix](images/explain-error.png)
+
 ## Explaining code
 
 Right-click in a JavaScript editor and choose **Explain with AI Assistant**. It works in filter rules, transformer steps, channel and connector scripts, code templates and the global scripts.
@@ -53,9 +55,13 @@ In the web administrator the chat opens in a dialog over the editor, so you keep
 
 Save it with **Save answer**: the file gets the channel's name and holds nothing else from the conversation. Passwords and other secrets are never included.
 
+![Channel documentation written by the assistant](images/document-channel.png)
+
 ## Writing a channel description
 
 *Write description* proposes a few sentences for the channel's own *Description* field, which other users see in the Channels view. An existing description is improved, not thrown away. The text is proposed as the action **Update channel description**: after your approval the channel is saved as a new revision, without deploying it. Reload the channel in the editor afterwards.
+
+![A proposed description, waiting for approval](images/approve-description.png)
 
 ## Checking channels for weak spots
 
@@ -72,6 +78,8 @@ Save it with **Save answer**: the file gets the channel's name and holds nothing
 
 The assistant explains each finding, most important first, and can propose a fix as an action. Queue, storage and pruning settings you change yourself in the channel editor. The check recognises common patterns, not every possible mistake.
 
+![Check all channels: findings by priority](images/check-channels.png)
+
 ## Queues and message storage
 
 Growing queues and a growing message database cause most slow-burning incidents. *Check queues and storage* (Dashboard, or the web AI Assistant page and command palette) reports:
@@ -82,6 +90,8 @@ Growing queues and a growing message database cause most slow-burning incidents.
 
 It reads counts, dates and settings only, never message content. The assistant can propose starting or resuming a channel; pruning settings you change yourself (channel editor, *Summary* tab, *Message Pruning*).
 
+![Check queues and storage: a stuck destination and channels without pruning](images/queues-and-storage.png)
+
 ## Find usages
 
 Before changing or removing something, ask for example:
@@ -91,3 +101,6 @@ Before changing or removing something, ask for example:
 - *Which channels send to 'Lab out'?*
 
 The assistant answers with one search over all channels, code templates and global scripts instead of reading every channel. For a channel it finds Channel Writers that send to it, `router.routeMessage` calls and other places that name its ID. Only locations are returned, never code or values.
+
+
+![Find usages of a code template function](images/find-usages.png)

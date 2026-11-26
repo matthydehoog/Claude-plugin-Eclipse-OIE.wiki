@@ -39,6 +39,12 @@ The web administrator gets the same assistant once the **Web Support** extension
 | **Command palette** (Ctrl+K) | *AI Assistant*, *Check queues and storage*, *Check all channels for weak spots*, *Ask AI Assistant about Global Scripts* |
 | **Settings**, tab **AI Assistant** | The same settings as in Swing; save with the page's own *Save* |
 
+![The AI Assistant tasks in the web Channels view](images/channel-tasks.png)
+
+![The AI Assistant tab on the web Dashboard](images/dashboard-ai-tab.png)
+
+![Explain error and Ask AI Assistant in the web message browser](images/message-browser-explain-error.png)
+
 Notes:
 
 - The web Global Scripts view has no *Ask AI Assistant*; use the **Global Scripts** button on the AI Assistant page.
@@ -57,6 +63,8 @@ Notes:
 - **Copy** above a code block copies that block exactly, without the Markdown fences.
 
 **Suggested questions**. With a context, two to four buttons appear under the context line, for example *Explain what this channel does.* or *Why did this message fail?*. Clicking one sends it as your question. They are fixed per kind of context, so they appear at once and cost nothing, and they disappear once the conversation has a question.
+
+![The AI Assistant page with a message as context, suggested questions and the Explain error question filled in](images/chat-page.png)
 
 **Save first.** Unsaved changes in the channel editor are not visible to the assistant. Only *Explain with AI Assistant* takes the code straight from the editor.
 

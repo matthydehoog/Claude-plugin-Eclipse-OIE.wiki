@@ -39,7 +39,15 @@ The assistant prefers Mapper, Message Builder and Rule Builder elements where th
 
 **Changes**. For a script, filter or transformer change the dialog opens on a diff of the current and the new code: removed lines in red (`-`), added lines in green (`+`), and three unchanged lines around each change. Each `@@ line N @@` header gives the line number in the new script. A filter or transformer change shows a diff per rule or step that is new, changed or removed. **Full details** shows everything: the current and the new script, or both lists of rules or steps, with the JavaScript OIE generates for every new or changed element.
 
+![The approval dialog on Changes: a diff of a transformer step](images/approve-change.png)
+
+![The approval dialog on Full details: the current and the new script](images/approve-full-details.png)
+
 **Compile check**. Before the dialog opens, every new or changed script is compiled with OIE's own JavaScript engine (Rhino) and language version, as OIE does when it deploys. Nothing is run. AI models sometimes write modern JavaScript that Rhino does not accept, such as classes, `async`/`await` or `?.`. The assistant then gets the error and corrects its proposal first. If the corrected version still does not compile, the dialog shows a **WARNING** with the compile error.
+
+**After Run**, the chat shows the result on a green *Done* line, and the assistant continues from there.
+
+![The result of an approved action in the chat](images/action-done.png)
 
 ## Audit
 
