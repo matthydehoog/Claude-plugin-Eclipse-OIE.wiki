@@ -12,6 +12,8 @@ It works with **Claude** (Anthropic), **OpenAI**, **Mistral** or a **local model
 
 ## What you can ask
 
+See [[Use cases|Use-Cases]] for screenshots of the assistant at work.
+
 - "Which channels have errors, and why?"
 - "Explain why this message was filtered."
 - "What does the transformer in this channel do?"
@@ -30,6 +32,7 @@ It works with **Claude** (Anthropic), **OpenAI**, **Mistral** or a **local model
 
 ## Wiki pages
 
+- [[Use cases|Use-Cases]]: six common tasks, with screenshots
 - [[Installation and setup|Installation-and-Setup]]: requirements, installing, the API key, providers and models
 - [[Using the assistant|Using-the-Assistant]]: where to find it in the Swing and web administrator, the chat window, conversations
 - [[Features]]: explaining errors and code, documenting channels, checking channels for weak spots, queues and storage, find usages

@@ -1,6 +1,7 @@
 **AI Assistant for OIE**
 
 - [[Home]]
+- [[Use cases|Use-Cases]]
 - [[Installation and setup|Installation-and-Setup]]
 - [[Using the assistant|Using-the-Assistant]]
 - [[Features]]

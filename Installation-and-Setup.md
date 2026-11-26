@@ -97,3 +97,5 @@ With another provider, masking, review before sending, approvals and permissions
 - **Model**: the model exists and called the test tool, so it supports tool calling, which the assistant needs.
 
 A failed test is also logged in *Dashboard > Server Log*. The test needs *Manage AI Assistant settings* and costs a few tokens at a paid provider.
+
+![Settings > AI Assistant in the web administrator](images/settings.png)
