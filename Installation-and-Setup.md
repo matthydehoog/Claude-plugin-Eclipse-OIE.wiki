@@ -68,6 +68,7 @@ To get an Anthropic key, sign in at [console.anthropic.com](https://console.anth
 | Max tool calls | 25 | Lookups the assistant may do for one question |
 | Response language | Automatic | *Automatic* answers in the language of the question; a fixed language always answers in that language |
 | Review before sending | Message content, logs and events | Which outgoing data you see, can edit and must approve first (see [Privacy and masking](Privacy-and-Masking)) |
+| Data on this server (next release) | Production data only | *Test data only*, *Mixed data* or *Production data only*: whether users may turn masking off (see [Privacy and masking](Privacy-and-Masking)). Settings shows a warning while *Test data only* is selected |
 | Mask patterns | none | Extra regular expressions to mask, on top of the built-in rules |
 | Keep conversations | 0 days | Days a conversation is saved on the server, so it can be continued after a restart; 0 = not saved |
 | Admin API key | none | Optional, only for the spend figures (see [Usage and costs](Usage-and-Costs)) |

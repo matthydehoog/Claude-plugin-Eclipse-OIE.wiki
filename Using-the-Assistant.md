@@ -22,9 +22,11 @@ Start from the place your question is about. *Ask AI Assistant* there sends the 
 
 The chat window stays open next to the Administrator, so you can keep working while the assistant answers.
 
+*(next release)* On a server set to *Test data only* or *Mixed data*, a **Mask data** checkbox at the top of the chat window lets you send questions unmasked. With *Mixed data* every new conversation starts masked again; see [Privacy and masking](Privacy-and-Masking#turning-masking-off-for-test-data).
+
 ## In the web administrator
 
-The web administrator gets the same assistant once the **Web Support** extension is installed on the engine. Conversations, masking, permissions and approvals work exactly as in Swing.
+The web administrator gets the same assistant once the **Web Support** extension is installed on the engine. Conversations, masking (including the *Mask data* checkbox, next release), permissions and approvals work exactly as in Swing.
 
 | Place | What you get |
 | --- | --- |
@@ -74,9 +76,9 @@ Conversations are visible only to the user who started them. By default they liv
 
 With *Settings > AI Assistant > Keep conversations* set to a number of days, each conversation is also saved on the server after every question, and can be continued after a restart:
 
-- Saved is what was sent to the AI model, so masked. Unmasked data is never saved.
+- Saved is what was sent to the AI model, so masked. The exception (next release): questions sent with *Mask data* off on a test or mixed-data server are saved as sent, unmasked.
 - The files are in the OIE application data folder, under `claude-assistant/conversations/<user ID>/`.
 - A conversation not used for longer than the setting is removed automatically. Setting it back to 0 removes all saved conversations.
 - Uninstalling the plugin removes all saved conversations right away, and its settings (including the API keys) at the next restart.
 
-**Export** saves a conversation as Markdown: every question, the tools used, the answers and the approved actions, with patient data masked as `***`.
+**Export** saves a conversation as Markdown: every question, the tools used, the answers and the approved actions, with patient data masked as `***` (except in questions marked *Masking is off*).
