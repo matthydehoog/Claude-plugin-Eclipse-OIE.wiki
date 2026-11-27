@@ -1,6 +1,6 @@
 # Privacy and masking
 
-Everything sent to the AI provider passes through a masker first: your questions, the context, message content, logs, errors and channel configuration. Masking cannot be switched off.
+Everything sent to the AI provider passes through a masker first: your questions, the context, message content, logs, errors and channel configuration. Masking is always on, unless (next release) an administrator marks the server as holding test data (see [Turning masking off for test data](#turning-masking-off-for-test-data)).
 
 > Masking is a safety net, not anonymisation. Send real patient data only with a legal basis and a data processing agreement with the AI provider.
 
@@ -16,6 +16,7 @@ Everything sent to the AI provider passes through a masker first: your questions
 - **EDIFACT** health messages (MEDLAB, MEDSPE, MEDVRY, MEDEUR, MEDRPT, …): patient and doctor names, numbers, addresses, birth dates and letter text; segment tags, qualifiers and results stay readable
 - 9-digit numbers that pass the eleven-test (**Dutch BSN**)
 - **Credentials** in channel configuration: elements named like password, passphrase, secret, token or apiKey
+- **Map values** (next release): the values in a message's channel, connector, source and response maps and its custom metadata, because scripts often copy patient data there (for example PID-3 into `channelMap` as `mrn`). The keys stay readable, as do `true`, `false` and a response's status
 - Your own regular expressions under *Settings > AI Assistant > Mask patterns*
 
 The HL7 rules apply to raw messages and to OIE's XML form. The 30-character check applies per component, so short coded values stay readable and the assistant can still debug the message:
@@ -31,6 +32,43 @@ unchanged: OBX|3|NM|12345-6^Glucose^LN||5.4|mmol/L|||||F
 ```
 
 Add a mask pattern for any identifier the defaults miss, such as a hospital patient number format.
+
+## Turning masking off for test data
+
+*(next release)* On a test server, masking can hide exactly the values you are debugging. *Settings > AI Assistant > Data on this server* decides whether users may turn it off:
+
+| Data on this server | *Mask data* checkbox at the top of the chat window |
+| --- | --- |
+| Production data only (default) | Not shown: everything is always masked |
+| Mixed data | Shown. You can turn masking off, but every new or continued conversation starts masked again |
+| Test data only | Shown. You can turn masking off, and your choice is kept for new conversations while the Administrator is open |
+
+Settings shows a warning while *Test data only* is selected: choose it only when the server holds no real patient data.
+
+With the checkbox off, the question and the data the assistant looks up are sent unmasked. The chat shows *Masking is off for this question*, and the audit event "AI Assistant: data sent to …" records `masked: no`. Credentials in channel configuration stay hidden either way. The server checks the setting for every question, so with *Production data only* nothing is ever sent unmasked, whatever a client asks. Saved conversations and exports contain the unmasked data of such questions.
+
+## Does masking affect the answers?
+
+Yes, but for most integration questions only a little: masking was designed to keep what the assistant needs to debug.
+
+**What stays visible.** The structure of a message (segments, fields, delimiters, encoding, whether a field is filled or empty: the assistant sees *that* PID-3 is filled, not its value); codes and short values (message type and event, statuses, OBX codes, units, results, anything up to 30 characters); and the channel itself (scripts, filters, transformers, connectors, errors and stack traces; only credentials and map values are hidden). Questions such as *Why does this message fail?*, *Which channels have errors?* or *Explain this transformer* get the same answer with or without masking.
+
+**Where masking costs quality:**
+
+- **Errors in a masked value.** When the problem is a malformed birth date, a wrong identifier format, a name component in the wrong place or a strange character in an address, the assistant only sees `***`. It can say *where* the problem probably is, not *what* is wrong.
+- **Long text.** Report text, notes, NTE comments and base64 documents (over 30 characters) are hidden, so the assistant cannot check, for example, a truncated PDF in OBX-5 or an encoding problem in free text.
+- **Map values.** The assistant sees that `channelMap.mrn` exists, not its value, so *why does this variable have the wrong value?* becomes guesswork.
+- **Comparing messages.** *Is this the same patient as in message 1234?* or following one identifier through several channels does not work: every masked value looks the same.
+- **Over-masking.** The BSN eleven-test and your own mask patterns can also hit numbers that are not personal, such as an order number that happens to pass the eleven-test.
+- **Scripts written from examples.** When the assistant uses a masked value as an example, `***` can end up in a script. The approval dialog warns you when a proposal contains `***`.
+
+**In practice:**
+
+- **Production data:** keep masking on. Most questions work well; for a problem in one field, describe the value yourself in your question (for example *PID-7 contains 19800231*), as far as that is allowed in your organization.
+- **Test data:** turning masking off (see [Turning masking off for test data](#turning-masking-off-for-test-data)) gives the best answers for problems with values, formats and mappings.
+- **Mixed data:** turn masking off only in the conversation that needs it; a new conversation starts masked again.
+
+The assistant is told which fields are masked, so it does not guess hidden values; it usually says when it cannot check something because of masking.
 
 ## Review before sending
 
@@ -51,4 +89,4 @@ Before message content, log lines or events go to the AI model, a dialog shows e
 - Configuration Map **values**: the assistant only sees the keys.
 - Passwords and other secrets in channel settings: hidden in the channel overview and documentation.
 - The content of reviewed data is not written to the audit log.
-- Saved conversations hold only what was sent, so masked data.
+- Saved conversations hold only what was sent, so masked data (except questions sent with masking off on a test or mixed-data server).
