@@ -6,7 +6,7 @@ The extension adds three permissions, which you assign to roles in the RBAC exte
 | --- | --- |
 | Use AI Assistant | Chatting (read-only tools) and reviewing outgoing data |
 | Run AI Assistant actions | Approving proposed actions |
-| Manage AI Assistant settings | Changing API keys, model, mask patterns and *Data on this server* (whether users may turn masking off, next release); *Test connection*; viewing spend |
+| Manage AI Assistant settings | Changing API keys, model, mask patterns and *Data on this server* (whether users may turn masking off); *Test connection*; viewing spend |
 
 A user without *Run AI Assistant actions* can chat but cannot run actions.
 

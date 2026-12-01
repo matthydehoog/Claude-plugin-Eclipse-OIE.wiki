@@ -1,6 +1,6 @@
 # Privacy and masking
 
-Everything sent to the AI provider passes through a masker first: your questions, the context, message content, logs, errors and channel configuration. Masking is always on, unless (next release) an administrator marks the server as holding test data (see [Turning masking off for test data](#turning-masking-off-for-test-data)).
+Everything sent to the AI provider passes through a masker first: your questions, the context, message content, logs, errors and channel configuration. Masking is always on, unless an administrator marks the server as holding test data (see [Turning masking off for test data](#turning-masking-off-for-test-data)).
 
 > Masking is a safety net, not anonymisation. Send real patient data only with a legal basis and a data processing agreement with the AI provider.
 
@@ -11,12 +11,15 @@ Everything sent to the AI provider passes through a masker first: your questions
 - Whole **NK1, GT1, IN1, IN2 and MRG** segments (next of kin, guarantor, insurance, merged patient IDs), except the set ID
 - **NTE** comments from NTE-3 onwards
 - Every **HL7 text value longer than 30 characters**, in any segment: free-text notes, report text, base64 documents such as a PDF in OBX-5
-- **FHIR** (JSON and XML): names, identifiers, telecom, address, birth date, photo, contacts and personal extensions in Patient, RelatedPerson, Person and Practitioner; in every resource the identifier values, reference displays, the narrative and XML comments. Codes and structure stay readable
+- The HL7 rules also apply with **another field separator** than `|`, as declared in the message's MSH segment
+- **FHIR** (JSON and XML): names, identifiers, telecom, address, birth date, photo, contacts and personal extensions in Patient, RelatedPerson, Person and Practitioner, and their own id and deceasedDateTime; in every resource the identifier and masterIdentifier values, reference displays, the id in a reference or fullUrl to one of those resources (`Patient/***`), the narrative and XML comments. Codes, structure and references to other resources (`Organization/1`) stay readable
 - **GDT** patient fields 3000–3107
 - **EDIFACT** health messages (MEDLAB, MEDSPE, MEDVRY, MEDEUR, MEDRPT, …): patient and doctor names, numbers, addresses, birth dates and letter text; segment tags, qualifiers and results stay readable
 - 9-digit numbers that pass the eleven-test (**Dutch BSN**)
-- **Credentials** in channel configuration: elements named like password, passphrase, secret, token or apiKey
-- **Map values** (next release): the values in a message's channel, connector, source and response maps and its custom metadata, because scripts often copy patient data there (for example PID-3 into `channelMap` as `mrn`). The keys stay readable, as do `true`, `false` and a response's status
+- **HL7 and FHIR written in a string** in a script or in JSON, also with escaped separators (``) or built line by line (`"PID|..." +`), masked like the message itself
+- **Credentials**, everywhere and also when masking is off: elements named like password, passphrase, secret, token or apiKey; the password in a URL (`sftp://user:***@host`) or connection string; `Basic` and `Bearer` values and API key headers; and in scripts a string assigned to or passed as a password, token or similar (`var password = '***'`). A `${placeholder}` or `$cfg('dbPassword')` stays visible
+- **Map values**: the values in a message's channel, connector, source and response maps and its custom metadata, because scripts often copy patient data there (for example PID-3 into `channelMap` as `mrn`). The keys stay readable, as do `true`, `false` and a response's status
+- **Sent content**: the values OIE filled into a destination's settings from `${variables}`, such as a patient number in an HTTP Sender URL (`.../patients/***?name=***`). The fixed text stays readable
 - Your own regular expressions under *Settings > AI Assistant > Mask patterns*
 
 The HL7 rules apply to raw messages and to OIE's XML form. The 30-character check applies per component, so short coded values stay readable and the assistant can still debug the message:
@@ -35,7 +38,7 @@ Add a mask pattern for any identifier the defaults miss, such as a hospital pati
 
 ## Turning masking off for test data
 
-*(next release)* On a test server, masking can hide exactly the values you are debugging. *Settings > AI Assistant > Data on this server* decides whether users may turn it off:
+On a test server, masking can hide exactly the values you are debugging. *Settings > AI Assistant > Data on this server* decides whether users may turn it off:
 
 | Data on this server | *Mask data* checkbox at the top of the chat window |
 | --- | --- |
@@ -45,7 +48,7 @@ Add a mask pattern for any identifier the defaults miss, such as a hospital pati
 
 Settings shows a warning while *Test data only* is selected: choose it only when the server holds no real patient data.
 
-With the checkbox off, the question and the data the assistant looks up are sent unmasked. The chat shows *Masking is off for this question*, and the audit event "AI Assistant: data sent to …" records `masked: no`. Credentials in channel configuration stay hidden either way. The server checks the setting for every question, so with *Production data only* nothing is ever sent unmasked, whatever a client asks. Saved conversations and exports contain the unmasked data of such questions.
+With the checkbox off, the question and the data the assistant looks up are sent unmasked. The chat shows *Masking is off for this question*, and the audit event "AI Assistant: data sent to …" records `masked: no`. Credentials stay hidden either way. The server checks the setting for every question, so with *Production data only* nothing is ever sent unmasked, whatever a client asks. Saved conversations and exports contain the unmasked data of such questions.
 
 ## Does masking affect the answers?
 

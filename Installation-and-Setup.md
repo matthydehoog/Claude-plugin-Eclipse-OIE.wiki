@@ -52,7 +52,9 @@ Since 2.0.0 the plugin's jars are signed with a self-signed X Connections code-s
 
 Open *Settings > AI Assistant*, enter the API key and click *Save*. That is all you need to start chatting.
 
-The key is stored encrypted on the server and never sent back to the Administrator. After saving, the field empties and the line below it shows *Set: sk-ant-…xxxx*. An empty field on reopening is normal.
+The key is stored encrypted on the server and never sent back to the Administrator. After saving, the field empties and the line below it shows *Set: sk-ant-…xxxx* (*Set: (not shown)* for a short key, such as a local server's). An empty field on reopening is normal.
+
+To delete the stored key, tick *Remove the API key* and click *Save*. After changing the provider or the API base URL, enter the key again: a stored key is never sent to a different provider.
 
 To get an Anthropic key, sign in at [console.anthropic.com](https://console.anthropic.com), open *API keys* and click *Create key*. Copy it straight away: the Console shows it only once.
 
@@ -68,7 +70,7 @@ To get an Anthropic key, sign in at [console.anthropic.com](https://console.anth
 | Max tool calls | 25 | Lookups the assistant may do for one question |
 | Response language | Automatic | *Automatic* answers in the language of the question; a fixed language always answers in that language |
 | Review before sending | Message content, logs and events | Which outgoing data you see, can edit and must approve first (see [Privacy and masking](Privacy-and-Masking)) |
-| Data on this server (next release) | Production data only | *Test data only*, *Mixed data* or *Production data only*: whether users may turn masking off (see [Privacy and masking](Privacy-and-Masking)). Settings shows a warning while *Test data only* is selected |
+| Data on this server | Production data only | *Test data only*, *Mixed data* or *Production data only*: whether users may turn masking off (see [Privacy and masking](Privacy-and-Masking)). Settings shows a warning while *Test data only* is selected |
 | Mask patterns | none | Extra regular expressions to mask, on top of the built-in rules |
 | Keep conversations | 0 days | Days a conversation is saved on the server, so it can be continued after a restart; 0 = not saved |
 | Admin API key | none | Optional, only for the spend figures (see [Usage and costs](Usage-and-Costs)) |

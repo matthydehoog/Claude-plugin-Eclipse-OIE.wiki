@@ -37,6 +37,8 @@ The assistant prefers Mapper, Message Builder and Rule Builder elements where th
 
 ## What the dialog shows
 
+The dialog shows the proposed change exactly as it will be saved, without masking, so you see all the code you approve.
+
 **Changes**. For a script, filter or transformer change the dialog opens on a diff of the current and the new code: removed lines in red (`-`), added lines in green (`+`), and three unchanged lines around each change. Each `@@ line N @@` header gives the line number in the new script. A filter or transformer change shows a diff per rule or step that is new, changed or removed. **Full details** shows everything: the current and the new script, or both lists of rules or steps, with the JavaScript OIE generates for every new or changed element.
 
 ![The approval dialog on Changes: a diff of a transformer step](images/approve-change.png)
