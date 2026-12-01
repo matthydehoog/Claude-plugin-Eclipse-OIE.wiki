@@ -16,7 +16,7 @@ Everything sent to the AI provider passes through a masker first: your questions
 - **GDT** patient fields 3000–3107
 - **EDIFACT** health messages (MEDLAB, MEDSPE, MEDVRY, MEDEUR, MEDRPT, …): patient and doctor names, numbers, addresses, birth dates and letter text; segment tags, qualifiers and results stay readable
 - 9-digit numbers that pass the eleven-test (**Dutch BSN**)
-- **HL7 and FHIR written in a string** in a script or in JSON, also with escaped separators (``) or built line by line (`"PID|..." +`), masked like the message itself
+- **HL7 and FHIR written in a string** in a script or in JSON, also with escaped separators (`\r`) or built line by line (`"PID|..." +`), masked like the message itself
 - **Credentials**, everywhere and also when masking is off: elements named like password, passphrase, secret, token or apiKey; the password in a URL (`sftp://user:***@host`) or connection string; `Basic` and `Bearer` values and API key headers; and in scripts a string assigned to or passed as a password, token or similar (`var password = '***'`). A `${placeholder}` or `$cfg('dbPassword')` stays visible
 - **Map values**: the values in a message's channel, connector, source and response maps and its custom metadata, because scripts often copy patient data there (for example PID-3 into `channelMap` as `mrn`). The keys stay readable, as do `true`, `false` and a response's status
 - **Sent content**: the values OIE filled into a destination's settings from `${variables}`, such as a patient number in an HTTP Sender URL (`.../patients/***?name=***`). The fixed text stays readable
