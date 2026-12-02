@@ -64,6 +64,7 @@ To get an Anthropic key, sign in at [console.anthropic.com](https://console.anth
 | --- | --- | --- |
 | Provider | Anthropic (Claude) | Or *OpenAI-compatible*, or *Mistral* (see below) |
 | API base URL | none | Only for an OpenAI-compatible provider, for example `https://api.openai.com/v1` or `http://ollama-host:11434/v1` |
+| API mode | Chat Completions | Only for *OpenAI-compatible*: *Responses* if your model or server requires the Responses API (see below). Mistral always uses Chat Completions |
 | API key | none | The provider's key; empty for a local server without one |
 | Model | `claude-opus-5` | The model that answers. The list shows the models your key can use, newest first; you can also type a model ID |
 | Effort | `high` | How hard the assistant thinks; lower is faster and cheaper (Anthropic only) |
@@ -86,6 +87,8 @@ Once an API key is saved, the server asks the provider which models the key can 
 ### Other providers
 
 **OpenAI-compatible** (OpenAI, Ollama, vLLM, …): set *Provider* to *OpenAI-compatible*, enter the *API base URL* and, if needed, the key, click *Save*, then *Refresh list* and choose a **chat model that supports tool calling**. The list can also hold embedding, image or audio models that cannot answer questions.
+
+**API mode** (from 2.3.0): *Chat Completions* (the default) or *Responses*. Some reasoning models, such as OpenAI's `gpt-6.2-sol`, refuse tools on Chat Completions with an error that mentions `/v1/responses`; choose *Responses* for them. Save before *Test connection*: the chat and the test use the saved mode. Responses requests are sent with `store: false`, so OpenAI does not keep the conversation. Changing the mode starts a new model context for existing conversations.
 
 **Mistral:** set *Provider* to *Mistral*. The base URL is filled in (`https://api.mistral.ai/v1`). Enter a key from console.mistral.ai, *Save*, *Refresh list*, and choose a model with tool calling, such as `mistral-large-latest`.
 

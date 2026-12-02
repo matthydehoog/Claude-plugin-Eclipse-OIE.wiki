@@ -10,6 +10,8 @@
 | Authentication error | Wrong, revoked or expired API key | Create a new key and save it |
 | Error about credits or billing | No credit left on the account | Add credits under Billing in the Console |
 | The model *does not support tool calling* | The model cannot call tools (common with small local models) | Choose a model with tool calling, for example a recent Llama, Qwen or Mistral model on Ollama |
+| *Function tools with reasoning_effort are not supported … use /v1/responses* | A reasoning model on Chat Completions | Set *API mode* to *Responses* (2.3.0 or later), save and test the connection |
+| A question with a long script or message ends with *StackOverflowError* | Masking crashed on a quoted string of about 5,000 characters or more (2.2.1); nothing was sent | Update to 2.3.0 |
 | *No context* in the chat header | Opened from *Other*, not from a view | Normal; use *Ask AI Assistant* in a view for a specific item |
 | Answers in the wrong language | *Response language* is *Automatic* | Pick a fixed language in *Settings > AI Assistant* |
 | The assistant doesn't see my latest change | The channel editor has unsaved changes | Save the channel, then ask again |

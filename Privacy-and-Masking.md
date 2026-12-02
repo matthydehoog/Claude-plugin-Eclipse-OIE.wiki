@@ -80,6 +80,7 @@ Before message content, log lines or events go to the AI model, a dialog shows e
 - **Send to the AI model** sends the text as shown, including your edits. Edited text is masked again.
 - **Don't send**, or closing the dialog, withholds it. The assistant continues without it.
 - No decision within 15 minutes counts as *Don't send*.
+- **Search** (from 2.3.0): type in the search field above the text to find, for example, a name or number before you send. Every match is highlighted in yellow and the current one in orange. Enter or F3 goes to the next match, Shift+Enter or Shift+F3 to the previous one, and Ctrl+F in the text jumps to the search field. The cursor stays in the search field, so pressing Enter never changes the text.
 
 | Option (*Settings > AI Assistant > Review before sending*) | What you review |
 | --- | --- |
